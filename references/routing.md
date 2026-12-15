@@ -1,0 +1,21 @@
+# Routing
+
+| Request | Load and apply | Expected result |
+| --- | --- | --- |
+| Start a new software project | [GIGaDoc kickoff](project-kickoff.md) for collaborative design and planning, then `project-harness` and `project-documentation` | Approved plan with the five core documents and agreed supplements as the first execution task, followed by verified documentation and a handoff |
+| Adopt the structure in an existing repository | `project-harness` → `project-documentation` | Inventory and reconciled templates, followed by verified project facts |
+| Write or audit `ARCHITECTURE.md`, a spec, or an ADR | `project-documentation` | Sourced draft, unresolved questions, and reader evidence when relevant |
+| Analyze architecture and update its documentation | `project-engineering` → `project-documentation` | Findings traced to code, then corrections to affected docs |
+| Show a graphical or live view of architecture | [Architecture visualization](architecture-visualization.md), with `project-engineering` for a broader investigation | Interactive 2D architecture with repository evidence |
+| Implement a substantial feature | `project-harness` → `project-engineering` → `project-harness` | Tracked scope, verified implementation, recorded evidence and next action |
+| Execute an approved plan with user-authorized subagents | [Execution with separate agents](workflow.md#execute-with-separate-agents) with the applicable project skills | Isolated task ownership, independent review, and delivery evidence checked by the controller |
+| Fix a focused bug or review security defensively | `project-engineering` | Focused change or findings with verification evidence |
+| Diagnose an unexplained bug, failed check, or unsuccessful fix | [Investigate unexpected failures](workflow.md#investigate-unexpected-failures) with `project-engineering` before attempting a fix | Root-cause evidence or a recorded blocker, then a verified fix when supported |
+| Resume, compact, hand off, or audit session state | `project-harness` | Resumable next action or a prioritized report on state gaps |
+| Assess overall readiness | `project-harness` + `project-engineering` + `project-documentation` | Readiness findings across instructions, implementation and docs |
+| Review implementation and edit multiple deliverables | Start with the skill that produces the facts needed by the next step | Verified findings, updated deliverables, and a record of remaining work |
+| Claim completion, a fix, or passing checks | [GIGaDoc delivery verification](workflow.md#verify-and-deliver) | Fresh evidence for the final state and an explicit status for pending or blocked checks |
+
+Add documentation to feature work when requirements, interfaces, or operating instructions materially change. Add harness work when evidence, blockers, or cross-session continuity must be recorded. Keep simple changes on the smallest relevant route.
+
+For a mixed review, code inspection and inventory of existing docs can proceed independently when the host allows it. Give independent reviewers a precise task and minimal inputs. Base edits on reconciled findings and give each writable path one owner. A skill load alone starts no separate agent.
