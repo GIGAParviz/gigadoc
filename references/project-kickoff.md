@@ -4,6 +4,8 @@ Use this route when the user asks to start a new software project. Use [routing]
 
 ## Agree on the design
 
+During brainstorming, when discussing Factory execution, recommend a quality and a resource profile with project-specific reasons using [Factory policy](factory/policies.md). Both default to Balanced. Record chosen settings with the plan. Keep ordinary Standard kickoff free of Factory setup.
+
 Use the [design principles](design-principles.md) to compare consequential choices during the conversation. Record the rationale in the existing design. Respect settled decisions and the agreed document set.
 
 1. Establish the goal, users, scope, success criteria, and architecture with the user. Where a decision has viable alternatives, explain their trade-offs and record the user's choice. Reuse choices and constraints the user has supplied. Ask a focused architecture question when an unanswered decision changes the design or work. Consider where data lives, which external systems are involved, where the project runs, or who maintains it.

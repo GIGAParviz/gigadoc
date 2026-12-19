@@ -20,7 +20,10 @@ flowchart TD
     J["Report evidence and remaining blockers"]
     K["Update the handoff for tracked work"]
 
-    A --> B
+    A --> Mode{"Execution mode"}
+    Mode -->|Standard| B
+    Mode -->|Factory| P["Review profiles, scope and permissions"]
+    P --> B
     B -->|Yes| C
     C --> D
     D --> E
@@ -30,7 +33,11 @@ flowchart TD
     L -->|Yes| M["Trace callers and check design risks"]
     L -->|No| G
     M --> G
-    G --> H
+    G --> Route{"Factory run?"}
+    Route -->|No| H
+    Route -->|Yes| QA["Claim tasks, gather evidence and verify G0 through G7"]
+    QA --> H
+    QA -.-> Dashboard["Local dashboard and checkpoints"]
     H -->|Fixable failure| I
     I --> G
     H -->|Pass| J
@@ -44,6 +51,7 @@ flowchart TD
 
 | Capability | What GIGaDoc does |
 | --- | --- |
+| Software Factory | Executes a bounded plan through Codex, with adaptive roles, independent checks, a resumable local journal and a live dashboard. |
 | New project kickoff | Clarifies goals, scope, success criteria, and architecture. Captures the approved design and tasks, then verifies the core documentation before implementation scaffolding. |
 | Existing project adoption | Inventories the repository's instructions and documentation, preserves user-authored content, and reconciles equivalent or conflicting files. |
 | Documentation and architecture review | Writes or reviews requirements, specs, architecture docs, and ADRs. Traces architectural claims to source or configuration and records unresolved questions. |
@@ -57,6 +65,46 @@ flowchart TD
 | Interactive architecture | Produces an evidence-linked HTML diagram with confirmed, inferred, and proposed elements. The same model can be served in a local live viewer. |
 
 See the [routing table](references/routing.md), [development workflow](references/workflow.md), and [skill instructions](SKILL.md). GIGaDoc uses the `project-documentation`, `project-harness`, and `project-engineering` companions when available. Otherwise, it follows the applicable checklist and reports any check it could not perform.
+
+## Factory mode
+
+Standard is the default. Ask for Factory when a change benefits from explicit task dependencies, independent verification or recovery across sessions. Codex coordinates the work. The Node.js engine validates transitions and keeps local evidence. Closing the session stops model work. Invoke GIGaDoc again to inspect the run and resume.
+
+```text
+$gigadoc factory start Make repeated equipment returns safe.
+Recommend quality and resources. Show the plan, authorized paths,
+independent checks and budget before starting.
+```
+
+| In chat | Result |
+| --- | --- |
+| `$gigadoc factory preview` | Inspect scope, required capabilities and missing approvals without creating a run |
+| `$gigadoc factory status` or `$gigadoc factory tasks` | See progress, current claims and next actions |
+| `$gigadoc factory task TASK-13` | Inspect attempts and evidence |
+| `$gigadoc factory dashboard` or `$gigadoc factory logs` | Open local monitoring or inspect events |
+| `$gigadoc factory pause` and `$gigadoc resume` | Checkpoint and return after verifying the checkout |
+| `$gigadoc factory retry TASK-13` | Investigate and request a bounded repair |
+| `$gigadoc factory cancel` or `$gigadoc factory report` | Stop with work preserved or export a report |
+
+Factory needs Node.js 22+ and uses built-in modules. From this checkout, try the read-only example. The sample intentionally lacks grants and host capabilities, so expect a blocked readiness gate. No agent is launched.
+
+```sh
+node scripts/factory/cli.mjs help
+node scripts/factory/cli.mjs preview --root . --input examples/factory/workshop.json --json
+node --test tests/factory/*.test.mjs
+```
+
+| Setting | Choices | Default |
+| --- | --- | --- |
+| Quality | Flexible, Balanced, Strict | Balanced |
+| Resources | Economy, Balanced, Performance | Balanced |
+| Autonomy | Supervised, Autonomous, Full Auto | Autonomous |
+
+The default budget is three worker slots, three repairs per task, two integration repairs and 120 active minutes. Host capacity may be lower. Token and cost figures are advisory when supplied. The engine checks deadlines on mutations. Profiles never grant external access or permission to publish. The host must verify permissions, isolate workers, inspect original outputs and perform any Git actions.
+
+The dashboard serves the current run on a private loopback URL. Controls require an attending host. Keep the URL and runtime private. Git projects use the common Git directory for runtime. Other projects use `.gigadoc/factory/runtime/`. A fresh clone needs a shared handoff and new verification.
+
+Read the [host guide](references/factory/overview.md), [controller protocol](references/factory/protocol.md), [profiles and roles](references/factory/policies.md), [recovery guide](references/factory/recovery.md) and [design](docs/gigadoc/specs/2026-12-19-factory-design.md).
 
 ## Software design review
 

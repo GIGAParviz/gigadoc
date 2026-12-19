@@ -2,6 +2,8 @@
 
 | Request | Load and apply | Expected result |
 | --- | --- | --- |
+| Start, preview, monitor, control or report on a Factory run | [Factory host workflow](factory/overview.md) and [protocol](factory/protocol.md) | Authorized, bounded execution or a read-only result with supporting evidence |
+| Resume Factory or reconcile interrupted workers | [Recovery](factory/recovery.md) | Verified checkpoint, current grants and safe next action |
 | Start a new software project | [GIGaDoc kickoff](project-kickoff.md) for collaborative design and planning, then `project-harness` and `project-documentation` | Approved plan with the five core documents and agreed supplements as the first execution task, followed by verified documentation and a handoff |
 | Adopt the structure in an existing repository | `project-harness` → `project-documentation` | Inventory and reconciled templates, followed by verified project facts |
 | Write or audit `ARCHITECTURE.md`, a spec, or an ADR | `project-documentation` | Sourced draft, unresolved questions, and reader evidence when relevant |

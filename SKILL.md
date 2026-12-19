@@ -1,9 +1,11 @@
 ---
 name: gigadoc
-description: Coordinate new software project kickoff with a five-file core documentation package, existing project adoption, and development across documentation, harness, and engineering. Review software design, API contracts, module boundaries, and refactoring risks. Create a source-backed interactive 2D architecture diagram or live architecture view when requested.
+description: Coordinate project kickoff, five core documents, adoption, design review, implementation, verification and architecture visualization. Use Standard for ordinary work or GIGaDoc Factory for approved plans with adaptive agents, independent acceptance, bounded repairs, a live dashboard and resumable local execution.
 ---
 
 # GIGaDoc
+
+Use Standard by default. For explicit Factory requests, including Persian equivalents, follow the [Factory host workflow](references/factory/overview.md) and [policy](references/factory/policies.md). A bare help request shows both modes. For resume, check for an existing local run with the [Factory CLI](scripts/factory/cli.mjs) status before falling back to the project handoff. Do not initialize runs for ordinary work. Use CLI paths relative to this installed skill, not the target project.
 
 Use the repository's conventions and the current request to scope the work. On entry, read the applicable project instructions and inspect the smallest set of repository files needed to resolve the request. For a handoff or tracked task, start with `.agent/STATE.md`, the active entry in `.agent/TASKS.md`, and the relevant part of `.agent/HANDOFF.md`.
 
