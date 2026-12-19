@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "project": "Workshop CLI",
+  "plan": "workshop-v1",
+  "requirements": "REQ-007-v1",
+  "config": {
+    "quality": "balanced",
+    "resources": "balanced",
+    "autonomy": "autonomous"
+  },
+  "tasks": [
+    {
+      "id": "TASK-13",
+      "title": "Keep the next loan open after a repeated return",
+      "paths": [
+        "src/loans.js"
+      ],
+      "requirements": [
+        "REQ-007"
+      ],
+      "dependencies": [],
+      "checks": [
+        "AC-002"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "AC-002",
+      "requirements": [
+        "REQ-007"
+      ],
+      "check": "AC-002",
+      "author": "qa-01",
+      "visibility": "independent",
+      "fingerprint": "workshop-v1",
+      "given": [
+        "Loan A closed and B open on the same drill"
+      ],
+      "when": [
+        "Repeat the return of A"
+      ],
+      "then": [
+        "B remains open",
+        "History and timestamps unchanged",
+        "Mismatched equipment is rejected"
+      ]
+    }
+  ]
+}

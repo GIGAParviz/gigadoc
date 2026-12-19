@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory · GIGaDoc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#182032;font:14px "Segoe UI",Arial,sans-serif;--line:#e3e6eb;--mut:#626e80;--green:#098566;--red:#c13c31;--accent:#ea591f}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}button:hover{color:#ca4914}button:focus-visible,select:focus-visible{outline:3px solid #ef915e}svg{vertical-align:middle;flex-shrink:0}header{background:white;border-bottom:1px solid var(--line)}main,.bar{width:min(1320px,93%);margin:auto}.bar,.row,.flex,.title,nav,.pill,.btn,.brand{display:flex;align-items:center;gap:10px}.bar,.row,.title{justify-content:space-between}.bar{height:68px}.brand{font-size:21px;letter-spacing:-.7px;font-weight:720}.brand span{border-left:1px solid #d9dde3;padding-left:13px;font-weight:450;color:var(--mut);font-size:17px}nav{gap:26px;height:100%}nav button{height:100%;color:var(--mut);font-weight:500;display:flex;align-items:center;gap:7px;border-bottom:3px solid transparent;padding-top:3px}nav .on{border-color:var(--accent);color:#161c27;font-weight:650}.demo{background:#fff4e8;color:#a84b15;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600}.square{border:1px solid var(--line);border-radius:8px;background:white;width:35px;height:35px}.title{margin:29px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px;font-weight:680}h2{font-size:17px;letter-spacing:-.35px;font-weight:650}h3{font-size:15px}.sub,small{color:var(--mut);font-size:13px}.sub{margin-top:6px;line-height:1.55}.pill{display:inline-flex;gap:6px;background:#e4f6ef;color:var(--green);font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}.live{box-shadow:0 0 0 4px #18ac7c20}.btn,select{background:white;border:1px solid #dce0e7;border-radius:8px;padding:9px 14px;font-weight:550;font-size:13px;box-shadow:0 1px 2px #18203208}.dark{background:#192132;color:white;border-color:#192132}.dark:hover{background:#354158;color:white}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #18203203;min-width:0;overflow:hidden}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{padding:18px 21px;text-align:left;position:relative}.metric:hover,.item:hover{background:#f9fafc;color:inherit}.metric .flex{font-weight:550;color:#566276;font-size:13px;gap:8px}.number{font-weight:650;font-size:29px;letter-spacing:-1px;margin:8px 0 4px;font-variant-numeric:tabular-nums}.number span{font-weight:450;font-size:17px;color:#87909e}.chart{position:absolute;right:20px;bottom:19px}.heading{padding:19px 22px}.panel{margin-top:18px}.pipe{background:radial-gradient(#dfe4ec .85px,transparent 1px) 0 0/13px 13px,#fbfcfd;border-block:1px solid #edf0f4;overflow:auto}.nodes{display:grid;grid-template-columns:repeat(8,1fr);min-width:730px;padding:18px 1.5% 20px}.node{position:relative;isolation:isolate;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600}.node:not(:last-child):before{content:"";position:absolute;width:100%;left:50%;top:44px;border-top:2px dashed #c6ceda;z-index:-1}.node.pass:before{border-top:2px solid #62c8aa}.tile{transition:transform .2s}.node:hover .tile{transform:translateY(-4px)}.node small{font:11px Consolas,monospace;letter-spacing:.4px}.legend{font-size:12px;color:var(--mut);gap:17px}.legend span{display:flex;align-items:center;gap:6px}.hint{padding:13px 22px;font-size:13px}.hint button,.link{font-weight:600;color:#c74b1a;white-space:nowrap}.lower{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.item{width:100%;text-align:left;display:flex;align-items:center;padding:15px 21px;gap:13px;border-top:1px solid #edf0f3;min-height:61px}.grow{flex:1;min-width:0}.mono{font:12px Consolas,monospace;color:var(--mut)}.item strong{font-weight:550}.avatar{display:grid;place-items:center;border-radius:11px;width:36px;height:36px;flex-shrink:0}.item .sub{margin-top:2px;font-size:12px}.count{color:var(--mut);font-size:12px;font-weight:500;background:#f0f2f6;padding:3px 7px;border-radius:6px}.err{color:var(--red);background:#fff0ee}.blue{color:#365bc5;background:#edf3ff}.gray{color:#687488;background:#f0f2f5}.orange{color:#c05018;background:#fff1e6}.foot{padding:24px 2px 34px;color:var(--mut);font-size:12px}dialog{border:none;padding:25px;border-radius:18px;width:min(480px,94%);color:inherit;box-shadow:0 20px 80px #12233d30}dialog::backdrop{background:#101c344f;backdrop-filter:blur(3px)}#detail{line-height:1.6}#detail p{margin:14px 0}#detail .row{border-top:1px solid var(--line);padding:10px 0}pre{white-space:pre-wrap;background:#1e2637;color:#f0f5fc;padding:15px;border-radius:10px;line-height:1.6;font-size:13px}select{padding:6px;font-size:12px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:1050px){.chart{right:10px;max-width:55px}.metric{padding:15px}.bar{height:auto;flex-wrap:wrap;padding-top:13px}nav{order:3;width:100%;height:44px}.lower{grid-template-columns:1.45fr 1fr}.item{padding:13px;gap:8px}.item .mono{font-size:11px}}
+@media(max-width:820px){.metrics{grid-template-columns:1fr 1fr;gap:10px}.title,.heading,.hint{flex-wrap:wrap}.title{margin:18px 0}.lower{display:block}.number{font-size:24px}.heading{padding:15px}.legend{gap:9px}.item{font-size:13px}.chart{max-width:45px;bottom:30px}.brand span{display:none}nav{gap:16px;overflow:auto}nav button{font-size:13px}.hint{padding:12px}.metric{padding:12px}.metric .flex{font-size:12px}.node{font-size:12px}.sub,small{font-size:12px}.title h1{font-size:24px}.item .mono{display:none}.bar{gap:5px}.btn{padding:8px 11px}nav svg{display:none}.legend{font-size:11px}}
+@media(max-width:480px){.chart{display:none}.legend{flex-wrap:wrap}.hint .flex{align-items:flex-start}.item .pill{font-size:11px}.demo{font-size:11px}}
+
+body{overflow-wrap:anywhere}.flex,.row{flex-wrap:wrap}#connection{font-size:12px;color:var(--mut)}
+.node small{font-size:12px}.nodes{min-width:880px}.number{overflow-wrap:anywhere}
+@media(max-width:820px){.nodes{min-width:0;grid-template-columns:repeat(4,1fr);row-gap:15px}.node:nth-child(4):before{display:none}}
+@media(max-width:480px){.nodes{grid-template-columns:repeat(2,1fr)}.node:nth-child(even):before{display:none}nav{gap:10px}.number{font-size:20px}.item{flex-wrap:wrap}.item .grow{min-width:40%}}
+</style><meta name="csrf" content="SESSION_TOKEN">
+<header><div class="bar"><div class="brand"><svg width="33" height="34" viewBox="0 0 34 34"><path fill="#fa6728" d="M1 9 17 1 33 9 17 17Z M1 14 17 22 33 14V20L17 28 1 20Z"/><path fill="#172035" d="M1 23 17 31 33 23V26L17 34 1 26Z"/></svg>GIGaDoc <span>Factory</span></div><nav id="tabs"></nav><div class="flex"><span id="connection">Connecting…</span><button class="square" aria-label="Run settings" id="gear"></button></div></div></header>
+<main>
+  <div class="title">
+    <div><div class="flex"><h1 dir="auto" id="project">Factory</h1><span id="status"></span></div><div class="sub" id="run"></div></div>
+    <div class="flex"><button class="btn" id="reportBtn"></button><button class="btn dark" id="pause" disabled>Pause run</button></div>
+  </div>
+  <div id="notice" role="status"></div><div id="view"></div>
+  <div class="row foot"><span id="updated"></span><span id="chat"></span></div>
+</main>
+<dialog id="modal" aria-labelledby="caption"><div class="row"><h2 id="caption"></h2><button id="close" class="square" aria-label="Close">✕</button></div><div id="detail"></div></dialog>
+<script nonce="SCRIPT_NONCE">
+const $=id=>document.getElementById(id),paths={
+Overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+Tasks:'M9 5h12M9 12h12M9 19h12M2 5l2 2 3-4M2 12l2 2 3-4M2 19l2 2 3-4',
+Agents:'M4 8h16a2 2 0 0 1 2 2v9H2v-9a2 2 0 0 1 2-2M12 8V3M10 3h4M8 12v3M16 12v3M5 19v2M19 19v2',
+Activity:'M1 12h5l4-9 4 18 4-9h5',time:'M12 2a10 10 0 1 0 .01 0M12 6v6l4 2',report:'M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h5',
+pause:'M6 4h4v16H6zM15 4h4v16h-4z',play:'M6 4v16l13-8z',gear:'M3 6h7m4 0h7M3 17h11m4 0h3M10 3v6h4V3zM14 14v6h4v-6z',
+token:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',check:'M4 12l5 5L20 6',test:'M8 3h8M10 3v7L4 20h16l-6-10V3M8 14h8',shield:'M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6',flag:'M5 22V3l7 1 8-1v11l-8 1-7-1',merge:'M5 3v8q0 6 7 6h7M15 13l4 4-4 4M19 3v6M16 6h6',alert:'M12 2a10 10 0 1 0 .01 0M12 7v6m0 4v.1',box:'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10'}
+const ico=(n,s=17)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
+function tile(i){
+const status=state.gates["G"+i].status||"Pending"
+let s=({err:"Failed",blue:"Running",gray:"Pending",green:"Passed"})[tone(status)],[ink,fill,side,stroke]=({Passed:['#078566','#edfff8','#a2ebd3','#42b995'],Failed:['#cc422d','#fff0e9','#ffab94','#f26b49'],Running:['#345ddd','#edf3ff','#a4c0ff','#668af3'],Pending:['#5d6a80','#fafbfd','#dde3ec','#bcc6d4']})[s]
+let pts='M9 26 44 8 79 26 44 45Z',icon=['Tasks','token','code','test','report','shield','merge','flag'][i]
+return '<button class="node '+(s==='Passed'?'pass':'')+'" data-action="gate-'+i+'" aria-label="G'+i+' '+gates[i]+' '+esc(status)+'"><svg class="tile" width="90" height="86" viewBox="0 0 88 86" style="color:'+ink+'"><ellipse cx="44" cy="65" rx="33" ry="9" fill="'+stroke+'" opacity=".15"/><g stroke="'+stroke+'" stroke-linejoin="round" stroke-width="1.35">'+[18,10,2].map((v,j)=>'<g transform="translate(0 '+v+')"><path d="M9 26v8l35 19 35-19v-8L44 45Z" fill="'+side+'"/><path d="M9 26v8l35 19v-8Z" fill="white" opacity=".45"/><path d="'+pts+'" fill="'+fill+'"/></g>').join('')+'</g><g transform="translate(32 16)">'+ico(icon,24)+'</g>'+(s!=='Pending'?'<circle cx="74" cy="56" r="10" fill="'+ink+'" stroke="white" stroke-width="2"/><g transform="translate(67 49)" style="color:white">'+ico(s==='Passed'?'check':s==='Failed'?'alert':'Activity',14)+'</g>':'')+'</svg><span>'+gates[i]+'</span><small style="color:'+ink+'">G'+i+' · '+esc(status)+'</small></button>'}
+
+const pages=['Overview','Tasks','Agents','Activity']
+const gates=['Readiness','Design','Build','Testing','Review','Security','Integration','Delivery']
+const esc=v=>String(v??'Unavailable').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tone=s=>/^(done|pass|passed|completed|accepted)$/i.test(s)?'green':/fail|block|reject|lost/i.test(s)?'err':/running|testing|reviewing|repairing/i.test(s)?'blue':'gray'
+const pill=s=>'<span class="pill '+tone(s)+'"><i class="dot"></i>'+esc(s)+'</span>'
+const info=(a,b)=>'<div class="row"><small>'+esc(a)+'</small><strong dir="auto">'+esc(b)+'</strong></div>'
+const rows=obj=>Object.entries(obj).map(([a,b])=>info(a,b)).join('')
+const pre=obj=>'<pre>'+esc(JSON.stringify(obj,null,2))+'</pre>'
+let page=0,filter='All',data,state,tasks,workers,online=false,last=0,pending=false,message='',detail=null
+const resume=()=>['paused','blocked','interrupted'].includes(state?.status)
+const writable=()=>online && data?.writable && !pending && data.control.status!=='pending'
+function refresh(){
+  $('connection').textContent=(online?'Viewer connected':'Viewer disconnected · stale')+' · Controller '+(online && data?.connected?'connected':'offline')
+  $('updated').textContent=last?'Last update · '+new Date(last).toLocaleString():'Waiting for snapshot'
+  $('pause').disabled=!writable() || !['paused','blocked','interrupted','preparing','running','integrating','verifying'].includes(state?.status)
+  $('pause').innerHTML=ico(resume()?'play':'pause')+(resume()?'Resume run':'Pause run')
+  $('chat').textContent=state?'Chat · $gigadoc factory '+(resume()?'resume':'pause')+' '+state.runId:''
+  const control=data?.control
+  $('notice').textContent=message || (pending?'Pending controller acknowledgment':control?.status?control.command+' · '+control.status:'')
+  if($('retry')) $('retry').disabled=!writable()
+}
+function metrics(){
+  const r=state.resources, usage=state.usage
+  const done=tasks.filter(t=>t.status==='done').length
+  const ms=state.elapsedMs??r.activeMs
+  const time=ms==null?'—':[3600000,60000,1000].map((n,i)=>String(Math.floor(ms/n)%(i?60:Infinity)).padStart(2,'0')).join(':')
+  return '<div class="metrics">'+[
+    ['Tasks','Tasks completed',done+' / '+tasks.length,tasks.length?Math.round(done/tasks.length*100)+'% complete':'No tasks','page-1'],
+    ['Agents','Active agents',new Set(workers.map(t=>t.claim.worker)).size,r.slots!=null?r.slots+' slots':'Current claims','page-2'],
+    ['time','Elapsed time',time,r.minutes!=null?r.minutes+' min limit':'Active time','report'],
+    ['token','Token usage',(r.tokens??usage.tokens)?.toLocaleString()??'—',r.basis??usage.kind??'Unavailable','report']
+  ].map(([icon,title,n,h,action])=>'<button class="metric card" data-action="'+action+'"><div class="flex">'+ico(icon)+title+'</div><div class="number">'+esc(n)+'</div><small>'+esc(h)+'</small></button>').join('')+'</div>'
+}
+function pipeline(){
+  const failed=gates.findIndex((_,i)=>tone(state.gates['G'+i].status)==='err')
+  return '<section class="panel card"><div class="heading row"><h2>Quality pipeline</h2><small>Choose a gate for evidence</small></div><div class="pipe"><div class="nodes">'+gates.map((_,i)=>tile(i)).join('')+'</div></div><div class="row hint">'+esc(state.nextAction??'')+(failed<0?'':'<button data-action="gate-'+failed+'">Inspect G'+failed+' →</button>')+'</div></section>'
+}
+function panel(name,action,body){
+  return '<section class="panel card"><div class="row heading"><h2>'+name+'</h2>'+action+'</div>'+body+'</section>'
+}
+const link=(i,label)=>'<button class="link" data-action="page-'+i+'">'+label+' →</button>'
+function queue(agents=false){
+  const options=[...new Set(['All',...tasks.map(t=>t.status)])]
+  if(!options.includes(filter)) filter='All'
+  const select='<select id="filter" aria-label="Task status">'+options.map(s=>'<option '+(filter===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'
+  let items=agents?workers:tasks.filter(t=>filter==='All'||t.status===filter)
+  if(!page) items=items.slice().sort((a,b)=>Number(a.status==='done')-Number(b.status==='done')).slice(0,4)
+  return panel(agents?'Agent activity':'Task queue · '+tasks.length,agents?page?link(3,'Activity log'):link(2,'All agents'):page?select:link(1,'All tasks'),
+    items.map(t=>'<button class="item" data-action="'+(agents?'worker':'task')+'-'+tasks.indexOf(t)+'">'+(agents?'<span class="avatar blue">'+ico('Agents')+'</span>':'<span class="mono">'+esc(t.id)+'</span>')+'<span class="grow"><strong dir="auto">'+esc(agents?t.claim.worker:t.title)+'</strong>'+(agents?'<div class="sub">'+esc(t.claim.role)+' · '+esc(t.title)+'</div>':'')+'</span>'+pill(t.status)+'</button>').join('')||'<p class="heading">'+(agents?'No current claims.':'No matching tasks.')+'</p>')
+}
+function activity(){
+  return panel('Activity log','',data.events.slice().reverse().map(e=>'<div class="item"><small>'+esc(e.timestamp??e.revision)+'</small><strong>'+esc(e.command)+'</strong><span class="grow">'+esc([e.actor,e.taskId,e.reason,e.status].filter(Boolean).join(' · '))+'</span></div>').join('')||'<p class="heading">No events.</p>')
+}
+function render(){
+  const focus=document.activeElement
+  $('tabs').innerHTML=pages.map((p,i)=>'<button data-action="page-'+i+'" '+(i===page?'class="on" aria-current="page"':'')+'>'+ico(p)+p+'</button>').join('')
+  $('project').textContent=state?.project||data?.project||'Factory'
+  $('status').innerHTML=state?pill(state.status):''
+  $('run').textContent=state?state.runId+' · Revision '+state.revision:'No run available'
+  $('gear').disabled=$('reportBtn').disabled=!state
+  $('view').innerHTML=state?metrics()+[()=>pipeline()+'<div class="lower">'+queue()+queue(true)+'</div>',()=>queue(),()=>queue(true),activity][page]():''
+  if(detail && state) openDetail(detail)
+  if(!focus.isConnected) (focus.id?$(focus.id):document.querySelector('[data-action="'+focus.dataset.action+'"]'))?.focus({preventScroll:true})
+  refresh()
+}
+
+function openDetail(action){
+  const [kind,index]=action.split('-'), r=state.resources
+  let title,body
+  if(kind==='report'){
+    title='Run report'
+    body=info(state.runId,state.status)+info('Revision',state.revision)+info('Next action',state.nextAction)+info('Cost (USD)',r.costUSD??state.usage.costUSD)+info('Usage basis',r.basis??state.usage.kind)+rows(r)+'<p class="flex"><button class="btn" data-action="json">Download JSON</button><button class="btn" data-action="md">Download Markdown</button></p>'
+  } else if(kind==='gear'){
+    title='Run configuration'
+    body=rows(state.config)+rows(r)
+  } else if(kind==='gate'){
+    const id='G'+index,gate=state.gates[id]
+    title=id+' · '+gates[index]
+    body=pre(gate)+tasks.map((t,i)=>{
+      const matches=t.evidence.filter(e=>e.gate===id)
+      if(!matches.length && t.failure.gate!==id) return ''
+      return '<button class="item" data-action="task-'+i+'">'+esc(t.id)+' · '+esc(t.title)+' →</button>'+pre(matches.length?matches:t.failure)
+    }).join('')
+  } else {
+    const task=tasks[index]
+    if(!task) return $('modal').close()
+    title=task.id+' · '+task.title
+    body=info('Owner',task.claim?.worker??task.evidence.at(-1)?.worker)+info('Requirements',task.requirements.join(', '))+info('Remaining repairs',r.repairs==null?null:Math.max(0,r.repairs-(task.repairs??0)))+pre(task)
+    if(['blocked','failed'].includes(task.status)) body+='<button id="retry" class="btn dark" data-action="retry-'+index+'">Request investigation</button><p>Chat · $gigadoc factory retry '+esc(task.id)+'</p>'
+  }
+  detail=action
+  $('caption').textContent=title
+  $('detail').innerHTML=body
+  if(!$('modal').open) $('modal').showModal()
+  refresh()
+}
+function save(ext){
+  const json=JSON.stringify({state,events:data.events},null,2)
+  // Indented JSON blocks keep repository text literal in Markdown readers.
+  const sections={Run:{runId:state.runId,project:state.project,status:state.status,revision:state.revision,nextAction:state.nextAction},
+    Resources:{...state.resources,...state.usage,elapsedMs:state.elapsedMs},Tasks:state.tasks,Gates:state.gates,Activity:data.events}
+  const text=ext==='json'?json:'# Factory run report\n\n'+Object.entries(sections).map(([name,value])=>
+    '## '+name+'\n\n'+JSON.stringify(value,null,2).split('\n').map(line=>'    '+line).join('\n')).join('\n\n')
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}))
+  a.download='factory-report.'+ext
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function checkReceipt(control){
+  if(!pending?.id) return
+  const request=pending
+  let ack=control
+  if(ack.id!==request.id){
+    // Another viewer can enqueue before our next snapshot arrives.
+    if(request.checking) return
+    request.checking=true
+    try {
+      const reply=await fetch('ack/'+request.id)
+      if(!reply.ok) return
+      ack=await reply.json()
+    } catch {return} finally {request.checking=false}
+  }
+  if(pending===request && ack.id===request.id && ['accepted','rejected'].includes(ack.status)){
+    message=request.command+' · '+ack.status
+    pending=false
+    refresh()
+  }
+}
+async function control(command,taskId){
+  if(!writable()) return
+  const input={command,taskId,runId:state.runId,expectedRevision:state.revision}
+  pending=true
+  message=''
+  refresh()
+  try {
+    const res=await fetch('control',{method:'POST',headers:{'content-type':'application/json','x-factory-token':document.querySelector('[name=csrf]').content},body:JSON.stringify(input)})
+    if(!res.ok) throw Error()
+    const {id}=await res.json()
+    if(!/^[a-f0-9-]{36}$/.test(id)) throw Error()
+    pending={id,command}
+    checkReceipt(data.control)
+  } catch {
+    pending=false
+    message='Request unconfirmed. Check controller status.'
+  }
+  refresh()
+}
+$('gear').innerHTML=ico('gear')
+$('reportBtn').innerHTML=ico('report')+'Run report'
+$('gear').onclick=()=>openDetail('gear')
+$('reportBtn').onclick=()=>openDetail('report')
+$('pause').onclick=()=>control(resume()?'resume':'pause')
+$('close').onclick=()=>$('modal').close()
+$('modal').onclose=()=>{detail=null}
+document.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;render()}})
+document.addEventListener('click',e=>{
+  const action=e.target.closest('[data-action]')?.dataset.action
+  if(!action) return
+  const [kind,index]=action.split('-')
+  if(kind==='page'){
+    page=Number(index)
+    filter='All'
+    render()
+    document.querySelector('[aria-current]').focus()
+  } else if(kind==='json'||kind==='md') save(kind)
+  else if(kind==='retry'){
+    $('modal').close()
+    control('retry',tasks[index].id)
+  } else openDetail(action)
+})
+function stale(){online=false;refresh()}
+const stream=new EventSource('events')
+stream.onerror=stale
+stream.onmessage=event=>{
+  const next=JSON.parse(event.data)
+  if(next.stale) return stale()
+  last=Date.now()
+  online=true
+  checkReceipt(next.control)
+  if(JSON.stringify(next)===JSON.stringify(data)) return refresh()
+  if(state && next.state?.runId===state.runId && next.state.revision===state.revision &&
+     next.connected===data.connected && next.writable===data.writable &&
+     JSON.stringify(next.control)===JSON.stringify(data.control)){
+    data=next
+    state=next.state
+    const template=document.createElement('template')
+    template.innerHTML=metrics()
+    const selector='[data-action="report"] .number'
+    document.querySelector(selector).textContent=template.content.querySelector(selector).textContent
+    return refresh()
+  }
+  if(state && (state.runId!==next.state?.runId || state.revision!==next.state?.revision)){
+    if($('modal').open) $('modal').close()
+    detail=null
+  }
+  data=next
+  state=data.state
+  tasks=state?.tasks||[]
+  workers=tasks.filter(t=>t.claim)
+  render()
+}
+setInterval(()=>{if(Date.now()-last>7000) stale()},2000)
+render()
+</script></html>
