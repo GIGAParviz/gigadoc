@@ -6,6 +6,8 @@
 4. **Verify and deliver.** Apply the [delivery verification gate](#verify-and-deliver) and record what each applicable check established.
 5. **Checkpoint tracked work.** Put task status and evidence in `.agent/TASKS.md` and point to the current task in `.agent/STATE.md`. For projects using the shared state contract, keep the handoff's task ID synchronized with the active task. Refresh the resume details when work may continue in another session.
 
+For a substantial refactor or a change to a contract or module boundary, apply [design review](design-review.md) while defining the outcome and check the resulting behavior before delivery. Keep this within the existing task.
+
 ## Debugging and execution
 
 ### Investigate unexpected failures

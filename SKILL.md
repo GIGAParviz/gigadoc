@@ -1,6 +1,6 @@
 ---
 name: gigadoc
-description: Coordinate new software project kickoff with a five-file core documentation package, existing project adoption, and development across documentation, harness, and engineering. Create a source-backed interactive 2D architecture diagram or live architecture view when requested.
+description: Coordinate new software project kickoff with a five-file core documentation package, existing project adoption, and development across documentation, harness, and engineering. Review software design, API contracts, module boundaries, and refactoring risks. Create a source-backed interactive 2D architecture diagram or live architecture view when requested.
 ---
 
 # GIGaDoc
@@ -14,5 +14,7 @@ When the user asks for a graphical, interactive, or live view of the project, fo
 When the user asks to start a new software project, follow [new project kickoff](references/project-kickoff.md) for the design, plan, and core documentation package.
 
 For setup, cross-module work, unexplained failures, delegated execution, and mixed reviews, use the [development workflow](references/workflow.md). For a small bug with a known cause or a targeted edit, use the specialized skill directly and run the checks that cover the change. Create scaffolding and change the project's shared conventions only when the request includes adoption or setup.
+
+For software design reviews, major refactors, and changes to public contracts or module boundaries, follow [design review](references/design-review.md). Keep routine fixes on the focused path.
 
 Before claiming completion, a fix, or passing checks, apply the [delivery verification gate](references/workflow.md#verify-and-deliver) to the final state.

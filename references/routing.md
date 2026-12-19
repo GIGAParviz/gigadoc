@@ -5,6 +5,8 @@
 | Start a new software project | [GIGaDoc kickoff](project-kickoff.md) for collaborative design and planning, then `project-harness` and `project-documentation` | Approved plan with the five core documents and agreed supplements as the first execution task, followed by verified documentation and a handoff |
 | Adopt the structure in an existing repository | `project-harness` → `project-documentation` | Inventory and reconciled templates, followed by verified project facts |
 | Write or audit `ARCHITECTURE.md`, a spec, or an ADR | `project-documentation` | Sourced draft, unresolved questions, and reader evidence when relevant |
+| Compare architecture options or design an API | [Design principles](design-principles.md) | Trade-offs, a recommended boundary, and observable behavior for common and edge cases |
+| Review software design, refactor substantially, or change a contract or module boundary | [Design review](design-review.md) with `project-engineering` for implementation analysis | Prioritized findings with evidence, consequences, minimal corrections, and checks |
 | Analyze architecture and update its documentation | `project-engineering` → `project-documentation` | Findings traced to code, then corrections to affected docs |
 | Show a graphical or live view of architecture | [Architecture visualization](architecture-visualization.md), with `project-engineering` for a broader investigation | Interactive 2D architecture with repository evidence |
 | Implement a substantial feature | `project-harness` → `project-engineering` → `project-harness` | Tracked scope, verified implementation, recorded evidence and next action |

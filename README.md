@@ -10,7 +10,7 @@ A new project starts with design and planning. An existing project starts with i
 flowchart TD
     A["Invoke GIGaDoc in your project"]
     B{"New software project?"}
-    C["Discuss scope, architecture, and supplemental docs"]
+    C["Compare designs and agree on scope and documents"]
     D["Approve the design and execution plan"]
     E["Draft and check the five core documents"]
     F["Inspect existing instructions, scope, and handoff"]
@@ -24,15 +24,20 @@ flowchart TD
     B -->|Yes| C
     C --> D
     D --> E
-    E --> G
+    E --> L
     B -->|No| F
-    F --> G
+    F --> L{"Review, major refactor, or boundary change?"}
+    L -->|Yes| M["Trace callers and check design risks"]
+    L -->|No| G
+    M --> G
     G --> H
     H -->|Fixable failure| I
     I --> G
     H -->|Pass| J
     H -->|Blocked| J
     J --> K
+    classDef review fill:#dcfce7,stroke:#15803d,color:#14532d
+    class C,M review
 ```
 
 ## Capabilities
@@ -42,6 +47,8 @@ flowchart TD
 | New project kickoff | Clarifies goals, scope, success criteria, and architecture. Captures the approved design and tasks, then verifies the core documentation before implementation scaffolding. |
 | Existing project adoption | Inventories the repository's instructions and documentation, preserves user-authored content, and reconciles equivalent or conflicting files. |
 | Documentation and architecture review | Writes or reviews requirements, specs, architecture docs, and ADRs. Traces architectural claims to source or configuration and records unresolved questions. |
+| Design decisions | Compares viable approaches for consequential decisions, including how callers use the API, where rules live, and what happens on retries or failure. |
+| Software design review | Checks relevant signals from a 14-item checklist. Reports supported findings by impact, with a source location, consequence, proposed correction, and verification step. |
 | Feature development and implementation review | Tracks scope and dependencies, checks behavior through the normal entry point, and updates documentation when requirements or interfaces change. |
 | Debugging and focused fixes | Reproduces unexplained failures where possible, investigates the cause before applying a fix, and verifies the original failing behavior. |
 | Delegated execution | Uses separate implementation and review agents for suitable tasks when the user requests it, a plan is approved, and agent tools are available. |
@@ -50,6 +57,16 @@ flowchart TD
 | Interactive architecture | Produces an evidence-linked HTML diagram with confirmed, inferred, and proposed elements. The same model can be served in a local live viewer. |
 
 See the [routing table](references/routing.md), [development workflow](references/workflow.md), and [skill instructions](SKILL.md). GIGaDoc uses the `project-documentation`, `project-harness`, and `project-engineering` companions when available. Otherwise, it follows the applicable checklist and reports any check it could not perform.
+
+## Software design review
+
+At kickoff, use the [design principles](references/design-principles.md) to explore decisions that would be costly to reverse. For an existing system, the [review procedure](references/design-review.md) traces real callers and tests. The [14 red flags](references/design-red-flags.md) guide investigation. A forwarding layer, for example, can earn its place by insulating clients from a changing dependency.
+
+**Example** — A workshop accepts returns by equipment ID. A retry after the drill has been loaned out again could close the new loan. Identifying the original loan by its own ID makes the retry safe if the implementation also preserves the original return record. A regression test should replay the old request and check both the history and the new loan.
+
+Routine fixes stay focused. The review uses the existing task and requires no extra project document or external skill installation.
+
+The design guidance draws on John Ousterhout’s *A Philosophy of Software Design* and the skill guides by [markduan](https://github.com/markduan/a-philosophy-of-software-design-skills) and [luoling8192](https://github.com/luoling8192/software-design-philosophy-skill).
 
 ## New project deliverables
 
@@ -97,6 +114,15 @@ $gigadoc Start a local CLI for a workshop equipment lending register.
 The first release should register equipment, record loans and returns,
 and keep a loan history. Ask me about storage and deployment before
 we settle the design. Then prepare the core project documents.
+```
+
+**Review a design without editing code**
+
+```text
+$gigadoc Review the return API for retry safety and backwards compatibility.
+Trace the CLI through storage. Compare equipment IDs and loan IDs as return
+identifiers. Cite the code, explain the risks, and propose regression tests.
+Report findings only.
 ```
 
 **Investigate a regression**
